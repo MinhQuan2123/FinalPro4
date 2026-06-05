@@ -1,0 +1,166 @@
+/* ==========================================
+   1. CẤU HÌNH CƠ BẢN & CHẾ ĐỘ XEM DI ĐỘNG (Mặc định - Mobile First)
+   ========================================== */
+html {
+    scroll-behavior: smooth; /* Tạo hiệu ứng cuộn mượt mà */
+}
+
+body {
+    background-color: #dedede;
+    margin: 0;
+    padding: 10px;
+}
+
+h1 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+}
+
+a {
+    color: #000;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+
+p {
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Định dạng cho các khối hình ảnh */
+figure {
+    margin: 0;
+    padding: 10px;
+    background-color: #ffffff; /* Màu nền sáng mặc định */
+    border: 2px solid #ccc;    /* Viền mặc định */
+    text-align: center;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+figcaption {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    margin-top: 8px;
+    color: #333;
+}
+
+footer {
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* LƯỚI TRÊN DI ĐỘNG: Lưới 1 cột, khoảng cách 10px */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+
+/* ==========================================
+   2. TRUY VẤN PHƯƠNG TIỆN CHO MÁY TÍNH BẢNG (Kích hoạt từ 772px)
+   ========================================== */
+@media (min-width: 772px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr); /* Lưới 2 cột */
+    }
+
+    /* Đặt bán kính đường viền trên các hình (figure/img) để tạo hình tròn */
+    figure {
+        border-radius: 50%;
+        overflow: hidden; /* Giúp ảnh không bị tràn góc vuông ra ngoài hình tròn */
+        aspect-ratio: 1 / 1; /* Giữ khung hình luôn là hình vuông để bo tròn hoàn hảo */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    figure img {
+        width: 60%; /* Thu nhỏ ảnh một chút để vừa vặn trong hình tròn */
+        border-radius: 50%;
+    }
+
+    /* Đặt con số (figure) cuối cùng chiếm cả hai cột */
+    figure:last-child {
+        grid-column: span 2;
+    }
+}
+
+
+/* ==========================================
+   3. TRUY VẤN PHƯƠNG TIỆN MÀN HÌNH LỚN (Kích hoạt từ 992px)
+   ========================================== */
+@media (min-width: 992px) {
+    /* (Lưu ý: Không dùng max-width theo yêu cầu) */
+    
+    .grid {
+        grid-template-columns: repeat(3, 1fr); /* Đổi sang lưới 3 cột để phù hợp màn hình lớn */
+    }
+
+    /* Đặt mỗi con số thứ ba (phần tử thứ 3, 6, 9,...) chiếm cả hai cột */
+    figure:nth-child(3n) {
+        grid-column: span 2;
+    }
+
+    /* Trả lại thuộc tính cũ cho hình cuối cùng nếu nó không phải là bội của 3 */
+    figure:last-child {
+        grid-column: auto;
+    }
+    
+    /* Áp dụng lại quy tắc gộp cho phần tử thứ 9 nếu nó vừa là cuối vừa là bội của 3 */
+    figure:nth-child(3n):last-child {
+        grid-column: span 2;
+    }
+
+    /* Xóa bán kính đường viền khỏi tất cả các hình */
+    figure, figure img {
+        border-radius: 0;
+        aspect-ratio: auto;
+    }
+}
+
+
+/* ==========================================
+   4. TRUY VẤN PHƯƠNG TIỆN: GIẢM CHUYỂN ĐỘNG (prefers-reduced-motion)
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important; /* Xóa hành vi cuộn mượt, chuyển thành cuộn lập tức */
+    }
+}
+
+
+/* ==========================================
+   5. TRUY VẤN PHƯƠNG TIỆN: CHẾ ĐỘ MÀU TỐI (prefers-color-scheme: dark)
+   ========================================== */
+@media (prefers-color-scheme: dark) {
+    /* Thay đổi màu nền của các hình (figure) thành màu tối */
+    figure {
+        background-color: #222222;
+        /* Thay đổi màu viền của các hình thành màu đen */
+        border-color: #000000;
+    }
+
+    /* Thay đổi màu phông chữ của các hình thành màu nhạt hơn (màu vàng để đảm bảo độ tương phản cao) */
+    figcaption {
+        color: #ffcc00; 
+    }
+    
+    /* Tùy chỉnh thêm (tùy chọn) để giao diện tối trông hài hòa và vượt qua bài kiểm tra WAVE */
+    body {
+        background-color: #121212;
+        color: #ffffff;
+    }
+    h1, p, a {
+        color: #ffffff;
+    }
+}
